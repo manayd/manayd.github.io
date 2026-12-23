@@ -289,3 +289,33 @@ body {
     scroll-behavior: smooth;
   }
 }
+.profile .role {
+  font-weight: 500;
+  color: #fff7e8;
+}
+.profile li {
+  padding: 14px 0;
+}
+.profile p:not(.role) {
+  color: #d1cddd;
+  font-size: 15px;
+}
+.profile {
+  min-height: 100svh;
+  align-content: start;
+}
+@media (min-height: 620px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  .bay,
+  .profile {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+@media (max-width: 880px) {
+  #projects {
+    scroll-snap-align: start;
+  }
+}
