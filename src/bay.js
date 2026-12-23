@@ -90,7 +90,12 @@ export function mountBay(root) {
     circle(x, y, r, "rgba(255,243,189," + (1 - night) + ")");
     g.shadowBlur = 0;
     if (night > 0.2) {
-      circle(w * 0.84, h * 0.318, r * 0.47, "rgba(255,248,214," + night + ")");
+      circle(
+        w * 0.84,
+        h * (w < 450 ? 0.39 : 0.318),
+        r * 0.47,
+        "rgba(255,248,214," + night + ")",
+      );
     }
     for (let i = 0; i < 18; i++) {
       const a = random() * w,
@@ -476,11 +481,13 @@ export function mountBay(root) {
     draw();
   }
 
+  let beforeTouch;
   function interact(e) {
     const box = scene.getBoundingClientRect(),
       x = e.clientX - box.left,
       y = e.clientY - box.top;
     if (e.type === "pointerdown") {
+      if (e.pointerType === "touch") beforeTouch = { live, sunX, sunY };
       scene.setPointerCapture(e.pointerId);
       drag =
         y >= sea ? "water" : hasFog && y > sea - scale * 0.24 ? "fog" : "sky";
@@ -507,7 +514,17 @@ export function mountBay(root) {
     if (paused) animateScene();
   }
   scene.onpointerdown = scene.onpointermove = interact;
-  scene.onlostpointercapture = () => (drag = false);
+  // A vertical swipe belongs to page scrolling. Restore the pre-swipe sky.
+  scene.onpointercancel = () => {
+    if (beforeTouch && drag === "sky") {
+      ({ live, sunX, sunY } = beforeTouch);
+      draw();
+    }
+  };
+  scene.onlostpointercapture = () => {
+    beforeTouch = null;
+    drag = false;
+  };
   scene.onkeydown = (e) => {
     if (e.key.startsWith("Arrow")) {
       e.preventDefault();
