@@ -121,7 +121,7 @@ a:focus-visible {
   min-height: 620px;
 }
 footer {
-  background: linear-gradient(transparent, #17132b88);
+  background: linear-gradient(transparent, var(--deep-water));
   padding: 44px 7% 3vh;
   bottom: 0;
   left: 0;
@@ -175,8 +175,9 @@ a {
   border-radius: 24px;
 }
 body {
-  background: #fbfaf7;
-  color: #27263b;
+  --deep-water: #1b1a34;
+  background: var(--deep-water);
+  color: #fff7e8;
 }
 .profile {
   width: min(1120px, 86%);
@@ -200,7 +201,7 @@ body {
   padding: 0;
 }
 .profile li {
-  border-top: 1px solid #d9d6d3;
+  border-top: 1px solid #fff2e32e;
   padding: 19px 0;
 }
 .row {
@@ -212,7 +213,7 @@ body {
 }
 .row span {
   font-size: 14px;
-  color: #676273;
+  color: #c3bcd5;
   white-space: nowrap;
 }
 .row h3 {
@@ -222,7 +223,7 @@ body {
   margin: 0;
 }
 .profile p {
-  color: #514e5d;
+  color: #e2dce9;
   font-size: 16px;
   margin: 3px 0 0;
   line-height: 1.55;
@@ -230,7 +231,7 @@ body {
 .profile nav {
   grid-column: 1/-1;
   width: 100%;
-  border-top: 1px solid #d9d6d3;
+  border-top: 1px solid #fff2e32e;
   padding-top: 22px;
 }
 .profile nav a:last-child {
