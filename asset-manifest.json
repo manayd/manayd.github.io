@@ -1,13 +1,12 @@
 {
   "files": {
-    "main.css": "/static/css/main.ad46c149.css",
-    "main.js": "/static/js/main.b65bd880.js",
+    "main.css": "/static/css/main.cd2e8f35.css",
+    "main.js": "/static/js/main.3b3c594a.js",
     "static/js/206.8cc6c515.chunk.js": "/static/js/206.8cc6c515.chunk.js",
-    "static/media/Manay_Divatia_Resume_copy.pdf": "/static/media/Manay_Divatia_Resume_copy.e365cfb20939d671dfac.pdf",
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.ad46c149.css",
-    "static/js/main.b65bd880.js"
+    "static/css/main.cd2e8f35.css",
+    "static/js/main.3b3c594a.js"
   ]
 }
