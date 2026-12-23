@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('shows the current role and keeps the Amazon internship in history', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText(/Software Engineer at Amazon/)).toBeInTheDocument();
+  expect(screen.getByText(/SDE Intern · Jun–Aug 2025/)).toBeInTheDocument();
+  expect(screen.getByRole('button', {name: 'Experience'})).toBeInTheDocument();
 });
